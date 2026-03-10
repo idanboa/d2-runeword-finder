@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diablo II Runeword Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <h1 class="site-title">DIABLO II RUNEWORD FINDER</h1>
+    <p class="site-subtitle">
+      <span id="rune-count">0</span> runes selected &mdash; Toggle runes you own, then see what you can make
+    </p>
+  </header>
+
+  <main class="main-layout">
+    <!-- Rune Selector -->
+    <section class="panel rune-panel" aria-label="Rune Selector">
+      <div class="panel-header">
+        <h2 class="panel-title">Your Runes</h2>
+        <div class="rune-actions">
+          <button class="btn btn-sm" id="btn-clear-runes">Clear All</button>
+          <button class="btn btn-sm" id="btn-select-all-runes">Select All</button>
+        </div>
+      </div>
+
+      <div class="tier-section">
+        <div class="tier-header">
+          <span class="tier-label tier-1-label">Common</span>
+          <button class="btn btn-xs" id="btn-select-tier1">Select Row</button>
+        </div>
+        <div class="rune-grid" id="rune-grid-tier1"></div>
+      </div>
+      <div class="tier-section">
+        <div class="tier-header">
+          <span class="tier-label tier-2-label">Semirare</span>
+          <button class="btn btn-xs" id="btn-select-tier2">Select Row</button>
+        </div>
+        <div class="rune-grid" id="rune-grid-tier2"></div>
+      </div>
+      <div class="tier-section">
+        <div class="tier-header">
+          <span class="tier-label tier-3-label">Rare</span>
+          <button class="btn btn-xs" id="btn-select-tier3">Select Row</button>
+        </div>
+        <div class="rune-grid" id="rune-grid-tier3"></div>
+      </div>
+    </section>
+
+    <!-- Filter Panel -->
+    <section class="panel filter-panel" aria-label="Filters">
+      <h2 class="panel-title">Filters</h2>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label class="filter-label" for="filter-type">Item Type</label>
+          <select class="filter-select" id="filter-type">
+            <!-- populated by app.js -->
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-sockets">Sockets</label>
+          <select class="filter-select" id="filter-sockets">
+            <option value="">Any</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filter-name">Search Name</label>
+          <input class="filter-input" type="text" id="filter-name" placeholder="e.g. Spirit..." />
+        </div>
+      </div>
+      <div class="filter-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="filter-show-all" />
+          <span class="checkbox-custom"></span>
+          Show <em>all</em> runewords for selected item type (ignore owned runes)
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="filter-hide-ladder" />
+          <span class="checkbox-custom"></span>
+          Hide ladder-only runewords
+        </label>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section" aria-label="Results">
+      <div class="results-header">
+        <span class="results-count" id="results-count">Showing 0 of 0 runewords</span>
+        <div class="sort-controls">
+          <span class="sort-label">Sort:</span>
+          <button class="sort-btn active" data-sort="name">Name</button>
+          <button class="sort-btn" data-sort="level">Level</button>
+          <button class="sort-btn" data-sort="sockets">Sockets</button>
+        </div>
+      </div>
+      <div class="results-grid" id="results-grid">
+        <!-- Cards rendered by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data based on Diablo II: Resurrected &mdash; All runewords up to patch 3.0</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+/* ============================================================
+   Diablo II Runeword Finder - Styles
+   ============================================================ */
+
+/* --- CSS Variables — Arcane / Void palette --- */
+:root {
+  --bg:           #080c12;
+  --bg-panel:     #0d1520;
+  --bg-card:      #0b1624;
+  --border:       #1e3a5a;
+  --border-light: #2e5a8a;
+  --gold:         #e0b84a;
+  --gold-bright:  #f0c860;
+  --gold-dim:     #7a5a1a;
+  --text:         #90b8d8;
+  --text-dim:     #3a6080;
+  --magic-blue:   #7090e8;
+  --set-green:    #30d070;
+  --craft-orange: #ffa030;
+  --red:          #ff5555;
+  --red-dim:      #7a1a1a;
+
+  --radius:    4px;
+  --radius-lg: 6px;
+  --shadow:    0 2px 12px rgba(0,0,0,0.8);
+  --glow-gold: 0 0 12px rgba(240,200,96,0.5);
+  --transition: 0.15s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(30,74,122,0.18) 0%, transparent 60%);
+  color: var(--text);
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.site-header {
+  text-align: center;
+  padding: 2.25rem 1rem 1.75rem;
+  border-bottom: 2px solid var(--border);
+  background: linear-gradient(180deg, rgba(30,74,122,0.18) 0%, transparent 100%);
+  position: relative;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 3px, rgba(30,74,122,0.05) 3px, rgba(30,74,122,0.05) 4px
+  );
+  pointer-events: none;
+}
+.site-title {
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  text-shadow: 0 0 24px rgba(240,208,128,0.45), 0 0 70px rgba(199,179,119,0.2), 2px 2px 5px rgba(0,0,0,0.9);
+  margin-bottom: 0.45rem;
+}
+.site-subtitle {
+  color: var(--text-dim);
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+#rune-count {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* --- Main Layout --- */
+.main-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* --- Panels --- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* --- Buttons --- */
+.btn {
+  background: linear-gradient(180deg, #102040 0%, #0a1628 100%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  color: var(--gold-bright);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  padding: 0.45rem 1rem;
+  transition: all var(--transition);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+.btn:hover {
+  background: linear-gradient(180deg, #1a3a60 0%, #102040 100%);
+  border-color: var(--gold-bright);
+  box-shadow: var(--glow-gold);
+  color: #fff;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-sm { font-size: 0.78rem; padding: 0.35rem 0.8rem; }
+.btn-xs { font-size: 0.7rem;  padding: 0.2rem 0.6rem; letter-spacing: 0.05em; font-weight: 500; }
+
+.rune-actions { display: flex; gap: 0.5rem; }
+
+/* --- Tier Sections --- */
+.tier-section { margin-bottom: 0.9rem; }
+.tier-section:last-child { margin-bottom: 0; }
+
+.tier-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.tier-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.tier-1-label { color: #5ec45e; }
+.tier-2-label { color: #7a8ee8; }
+.tier-3-label { color: #e07070; }
+
+/* Tier select-row buttons match tier color */
+#btn-select-tier1 { border-color: #3a6a3a; color: #5ec45e; }
+#btn-select-tier1:hover { border-color: #5ec45e; box-shadow: 0 0 8px rgba(94,196,94,0.4); color: #fff; }
+#btn-select-tier2 { border-color: #3a4a8a; color: #7a8ee8; }
+#btn-select-tier2:hover { border-color: #7a8ee8; box-shadow: 0 0 8px rgba(122,142,232,0.4); color: #fff; }
+#btn-select-tier3 { border-color: #8a3a3a; color: #e07070; }
+#btn-select-tier3:hover { border-color: #e07070; box-shadow: 0 0 8px rgba(224,112,112,0.4); color: #fff; }
+
+/* --- Rune Grid --- */
+.rune-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* --- Rune Buttons --- */
+.rune-btn {
+  appearance: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  min-width: 3.4rem;
+  padding: 0.4rem 0.65rem;
+  text-align: center;
+  transition: all var(--transition);
+  user-select: none;
+  border: 2px solid;
+}
+
+.rune-btn.tier-1 {
+  background: linear-gradient(180deg, #0c1e10 0%, #081208 100%);
+  border-color: #1e4a28;
+  color: #4ab868;
+}
+.rune-btn.tier-1:hover { border-color: #4ab868; color: #80e898; }
+
+.rune-btn.tier-2 {
+  background: linear-gradient(180deg, #0c1428 0%, #080e1a 100%);
+  border-color: #1e3868;
+  color: #5888d8;
+}
+.rune-btn.tier-2:hover { border-color: #5888d8; color: #88b8ff; }
+
+.rune-btn.tier-3 {
+  background: linear-gradient(180deg, #200e18 0%, #160810 100%);
+  border-color: #5a1a38;
+  color: #c05878;
+}
+.rune-btn.tier-3:hover { border-color: #c05878; color: #f090a8; }
+
+.rune-btn.selected {
+  border-color: #64c8ff !important;
+  box-shadow: 0 0 10px rgba(100,200,255,0.6), inset 0 0 8px rgba(100,200,255,0.08);
+  color: #c8eaff !important;
+}
+.rune-btn.tier-1.selected { background: linear-gradient(180deg, #122820 0%, #0c1c18 100%); }
+.rune-btn.tier-2.selected { background: linear-gradient(180deg, #102038 0%, #0a1828 100%); }
+.rune-btn.tier-3.selected { background: linear-gradient(180deg, #201028 0%, #160c1e 100%); }
+
+/* --- Filter Panel --- */
+.filter-panel .panel-title { margin-bottom: 0.85rem; }
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  align-items: flex-end;
+}
+.filter-row:last-child { margin-bottom: 0; }
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 150px;
+}
+.filter-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.filter-select,
+.filter-input {
+  background: #060e18;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  transition: border-color var(--transition);
+  width: 100%;
+}
+.filter-select:focus,
+.filter-input:focus { border-color: var(--gold-dim); outline: none; }
+.filter-select option { background: #0d1520; color: var(--text); }
+.filter-input::placeholder { color: var(--text-dim); }
+
+/* --- Checkbox --- */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text);
+  user-select: none;
+}
+.checkbox-label input[type="checkbox"] { display: none; }
+.checkbox-custom {
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  background: #060e18;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+  background: var(--gold-dim);
+  border-color: var(--gold-bright);
+}
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+  content: '✓';
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.checkbox-label em { color: var(--gold); font-style: normal; font-weight: 600; }
+
+/* --- Results Header --- */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+.results-count { color: var(--text-dim); font-size: 0.88rem; letter-spacing: 0.06em; }
+
+.sort-controls { display: flex; align-items: center; gap: 0.5rem; }
+.sort-label { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.sort-btn {
+  background: linear-gradient(180deg, #0e1e34 0%, #080e1e 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.85rem;
+  transition: all var(--transition);
+}
+.sort-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+.sort-btn.active {
+  background: linear-gradient(180deg, #1a4a7a 0%, #102a50 100%);
+  border-color: #64c8ff;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(100,200,255,0.4);
+}
+
+/* --- Results Grid --- */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1rem;
+}
+
+/* --- Runeword Card --- */
+.rw-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.rw-card:hover {
+  border-color: var(--border-light);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 8px rgba(107,86,52,0.18);
+}
+.rw-card.can-make { border-color: #3a6a3a; }
+.rw-card.can-make:hover {
+  border-color: var(--set-green);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 12px rgba(0,200,0,0.2);
+}
+
+.rw-card-header {
+  background: linear-gradient(180deg, rgba(30,74,122,0.22) 0%, rgba(30,74,122,0.06) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Item image thumbnail */
+.rw-item-img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.rw-item-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 4px rgba(199,179,119,0.3));
+}
+
+/* Header text block (fills remaining space) */
+.rw-header-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.rw-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px rgba(240,208,128,0.35);
+}
+.rw-can-make-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--set-green);
+  border: 1px solid var(--set-green);
+  border-radius: var(--radius);
+  padding: 0.15rem 0.5rem;
+  font-weight: 700;
+}
+.rw-meta {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+}
+.rw-meta-item { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.06em; }
+.rw-meta-item span { color: var(--text); font-weight: 600; }
+
+.rw-card-body {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* --- Rune Chips --- */
+.rw-runes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.rune-chip {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius);
+  border: 1px solid;
+  font-weight: 700;
+}
+.rune-chip.owned  { background: rgba(0,120,0,0.22); border-color: #2a8a2a; color: #6cd46c; }
+.rune-chip.missing{ background: rgba(130,0,0,0.22); border-color: var(--red-dim); color: var(--red); }
+.rune-chip.neutral{ background: rgba(107,86,52,0.18); border-color: var(--border); color: var(--gold); }
+.rune-arrow { color: var(--text-dim); font-size: 0.8rem; flex-shrink: 0; }
+
+/* --- Item Type Chips --- */
+.rw-types { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: var(--radius);
+  border: 1px solid;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.55rem;
+}
+.type-chip .type-icon { font-size: 0.9rem; line-height: 1; }
+
+/* Per-type colors */
+.type-chip[data-type="Swords"]         { background: rgba(220,50,50,0.12);  border-color: #8b2020; color: #e06060; }
+.type-chip[data-type="Axes"]           { background: rgba(200,80,0,0.12);   border-color: #8b4000; color: #e08040; }
+.type-chip[data-type="Hammers"]        { background: rgba(210,140,0,0.12);  border-color: #8b6000; color: #e0a830; }
+.type-chip[data-type="Maces"]          { background: rgba(180,130,0,0.12);  border-color: #7a5a00; color: #d4a020; }
+.type-chip[data-type="Clubs"]          { background: rgba(140,100,40,0.15); border-color: #6a4a20; color: #b88040; }
+.type-chip[data-type="Polearms"]       { background: rgba(80,160,80,0.12);  border-color: #2a6a2a; color: #60c060; }
+.type-chip[data-type="Daggers"]        { background: rgba(60,180,100,0.12); border-color: #1a7a40; color: #50d080; }
+.type-chip[data-type="Claws"]          { background: rgba(0,180,180,0.12);  border-color: #006868; color: #30d0d0; }
+.type-chip[data-type="Scythes"]        { background: rgba(120,0,80,0.15);   border-color: #680040; color: #c050a0; }
+.type-chip[data-type="Bows"]           { background: rgba(60,100,220,0.12); border-color: #2040a0; color: #6080e8; }
+.type-chip[data-type="Crossbows"]      { background: rgba(40,80,200,0.12);  border-color: #183890; color: #5070d8; }
+.type-chip[data-type="Staves"]         { background: rgba(140,60,220,0.12); border-color: #5a1a9a; color: #b070e8; }
+.type-chip[data-type="Wands"]          { background: rgba(180,60,200,0.12); border-color: #7a1a8a; color: #d060e0; }
+.type-chip[data-type="Scepters"]       { background: rgba(220,80,160,0.12); border-color: #901050; color: #e060a8; }
+.type-chip[data-type="Body Armors"]    { background: rgba(80,110,140,0.15); border-color: #3a5570; color: #80a0c0; }
+.type-chip[data-type="Helms"]          { background: rgba(60,140,150,0.12); border-color: #1a6070; color: #50b0c0; }
+.type-chip[data-type="Shields"]        { background: rgba(180,150,60,0.12); border-color: #7a6020; color: #d0a840; }
+.type-chip[data-type="Paladin Shields"]{ background: rgba(220,180,50,0.12); border-color: #9a7a10; color: #e8c840; }
+.type-chip[data-type="Weapons"]        { background: rgba(200,60,60,0.10);  border-color: #7a2020; color: #d05050; }
+.type-chip[data-type="Melee Weapons"]  { background: rgba(200,100,50,0.10); border-color: #7a4020; color: #d08050; }
+.type-chip[data-type="Missile Weapons"]{ background: rgba(60,80,200,0.10);  border-color: #203080; color: #5068d0; }
+
+/* --- Stats --- */
+.rw-stats { list-style: none; }
+.rw-stats li {
+  color: var(--magic-blue);
+  font-size: 0.82rem;
+  padding: 0.08rem 0;
+  line-height: 1.45;
+}
+.rw-stats li::before { content: '• '; color: var(--gold-dim); }
+
+/* --- Notes --- */
+.rw-missing { font-size: 0.78rem; color: var(--red); letter-spacing: 0.04em; }
+
+/* --- Badges --- */
+.rw-badges { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius);
+  border: 1px solid;
+  font-weight: 700;
+}
+.badge-ladder { border-color: var(--craft-orange); color: var(--craft-orange); background: rgba(255,168,0,0.1); }
+.badge-version { border-color: var(--text-dim); color: var(--text-dim); }
+
+/* --- Empty State --- */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--text-dim);
+}
+.empty-state h3 { font-size: 1.2rem; color: var(--gold-dim); margin-bottom: 0.5rem; }
+
+/* --- Footer --- */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .rune-btn { min-width: 3rem; font-size: 0.78rem; }
+  .results-grid { grid-template-columns: 1fr; }
+  .filter-group { min-width: 130px; }
+}
+@media (max-width: 400px) {
+  .rune-btn { min-width: 2.6rem; padding: 0.3rem 0.4rem; }
+}
